@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank Sahasrbudhe — Software Engineer</title>
+  
+  <!-- SEO & Open Graph Metadata -->
+  <meta name="description" content="Personal developer portfolio of Mayank Sahasrbudhe — Computer Science and AI undergraduate at Newton School of Technology, Pune (2026–2030). Software engineer, problem solver, and open source contributor." />
+  <meta name="keywords" content="Mayank Sahasrbudhe, Software Engineer, Computer Science, AI, Newton School of Technology, Pune, Khoj AI, Python, C++, Open Source" />
+  <meta name="author" content="Mayank Sahasrbudhe" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mayank Sahasrbudhe — Software Engineer" />
+  <meta property="og:description" content="Computer Science & AI undergraduate at Newton School of Technology, Pune (2026–2030). Explore my projects, journey, and technical focus." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://github.com/Mayankyy-19" />
+  
+  <!-- Favicon (Minimalist SVG Violet Hexagon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50 6, 92 28, 92 72, 50 94, 8 72, 8 28' fill='%237c3aed'/%3E%3Ctext x='50' y='61' font-size='38' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            },
+            dark: {
+              bg: '#08090d',
+              surface: '#0f1118',
+              elevated: '#161924',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderHover: 'rgba(139, 92, 246, 0.35)',
+              muted: '#71788e',
+            },
+            light: {
+              bg: '#f8f9fc',
+              surface: '#ffffff',
+              elevated: '#f1f4f9',
+              border: 'rgba(0, 0, 0, 0.07)',
+              borderHover: 'rgba(124, 58, 237, 0.3)',
+              muted: '#64748b',
+            }
+          },
+          animation: {
+            'flow-slow': 'flow 18s ease-in-out infinite alternate',
+            'float-slow': 'float 8s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            flow: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(40px, -50px) scale(1.1)' },
+              '100%': { transform: 'translate(-30px, 30px) scale(0.95)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%': { opacity: '0.3', transform: 'scale(1)' },
+              '100%': { opacity: '0.7', transform: 'scale(1.12)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Lenis Smooth Scroll Recommended CSS */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+    .lenis.lenis-scrolling iframe {
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.5);
+    }
+    
+    /* Terminal output scrollbar */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+
+    /* Accessible focus rings */
+    *:focus-visible {
+      outline: 2px solid #8b5cf6;
+      outline-offset: 2px;
+    }
+
+    /* Noise texture overlay for tactile depth */
+    .noise-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .dark .noise-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+
+<body class="bg-light-bg dark:bg-dark-bg text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans selection:bg-brand-500/20 selection:text-brand-400 relative overflow-x-hidden min-h-screen">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-brand-600 via-brand-400 to-indigo-500 z-50 transition-all duration-75 w-0"></div>
+
+  <!-- RUNNING AMBIENT BACKGROUND CANVAS & ORBS (Continuously Animating 60FPS) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 noise-bg" aria-hidden="true">
+    <canvas id="ambient-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    
+    <!-- Flowing Aurora Glow Orbs -->
+    <div class="absolute -top-40 left-1/4 w-[600px] h-[600px] bg-brand-600/10 dark:bg-brand-600/15 rounded-full blur-[140px] animate-flow-slow"></div>
+    <div class="absolute top-1/2 -right-40 w-[550px] h-[550px] bg-indigo-600/10 dark:bg-indigo-600/12 rounded-full blur-[160px] animate-pulse-glow" style="animation-delay: -3s;"></div>
+    <div class="absolute -bottom-40 left-1/3 w-[650px] h-[650px] bg-purple-700/8 dark:bg-purple-900/15 rounded-full blur-[180px] animate-flow-slow" style="animation-delay: -6s;"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-900/95 dark:bg-dark-elevated text-white text-xs font-mono shadow-2xl border border-brand-500/30 backdrop-blur-md">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-md bg-light-bg/75 dark:bg-dark-bg/80 border-b border-light-border dark:border-dark-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Identity -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-display font-bold text-sm shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform duration-200">
+          M
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">
+            Mayank Sahasrbudhe
+          </span>
+          <span class="text-[11px] font-mono text-light-muted dark:text-dark-muted -mt-0.5">
+            Software Engineer
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (Clean, Uncluttered) -->
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-medium">
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">About</a>
+        <a href="#education" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Education</a>
+        <a href="#journey" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Journey</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Skills</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Projects</a>
+        <a href="#opensource" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Open Source</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-dark-surface transition-all">Contact</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Interactive Terminal Pill -->
+        <button id="terminal-trigger-btn" title="Toggle Terminal (~)" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-300 hover:border-brand-500/50 hover:text-brand-500 transition-all">
+          <i data-lucide="terminal" class="w-3.5 h-3.5 text-brand-500"></i>
+          <span>CLI</span>
+          <kbd class="text-[10px] bg-slate-100 dark:bg-dark-elevated px-1 py-0.5 rounded text-light-muted dark:text-dark-muted border border-light-border dark:border-dark-border">~</kbd>
+        </button>
+
+        <!-- AI Assistant Pill -->
+        <button id="ai-trigger-btn" title="Ask AI Portfolio Assistant" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 hover:bg-brand-500/20 transition-all">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Ask AI</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle-btn" aria-label="Toggle Theme" class="p-2 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-300 hover:text-brand-500 hover:border-brand-500/40 transition-all">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pt-3 pb-5 border-b border-light-border dark:border-dark-border bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-xl space-y-1.5">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">About</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Education</a>
+      <a href="#journey" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Developer Journey</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Featured Projects (Khoj AI)</a>
+      <a href="#opensource" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Open Source (2026)</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Contact</a>
+    </div>
+  </header>
+
+  <!-- MAIN SCROLLING CONTENT -->
+  <main class="relative z-10 pt-16">
+
+    <!-- HERO SECTION (Bold, Premium, Clean Typographic Scale) -->
+    <section id="home" class="min-h-[calc(100vh-4rem)] flex items-center justify-center relative px-6 sm:px-8 py-24 sm:py-32">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-300 mb-8 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Pune, India</span>
+          <span class="text-slate-400 dark:text-slate-600">•</span>
+          <span class="text-slate-600 dark:text-slate-400">Class of 2026–2030</span>
+        </div>
+
+        <!-- Name & Typographic Statement -->
+        <h1 class="text-4xl sm:text-7xl lg:text-8xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-6">
+          Mayank <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-400 to-indigo-500 dark:from-brand-400 dark:via-brand-300 dark:to-indigo-300">Sahasrbudhe</span>
+        </h1>
+
+        <!-- Professional Role -->
+        <p class="text-xl sm:text-3xl font-display font-semibold text-slate-800 dark:text-slate-200 mb-6">
+          Software Engineer
+        </p>
+
+        <!-- High-Level Mission (No Redundant Skill Lists) -->
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-12 font-normal">
+          Studying Computer Science and Artificial Intelligence at <span class="text-slate-900 dark:text-white font-medium">Newton School of Technology, Pune</span>. Driven by curiosity, algorithmic thinking, and building software that solves genuine real-world problems.
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-14">
+          <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 shadow-xl shadow-brand-500/20 hover:shadow-brand-500/35 hover:-translate-y-0.5 transition-all duration-200">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Explore Khoj AI</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-200 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500/50 hover:bg-slate-100 dark:hover:bg-dark-elevated hover:-translate-y-0.5 transition-all duration-200">
+            <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
+            <span>Get In Touch</span>
+          </a>
+        </div>
+
+        <!-- Social Proof & Quick Meta -->
+        <div class="pt-8 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-center gap-8 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <a href="https://github.com/Mayankyy-19" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-brand-500 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>github.com/Mayankyy-19</span>
+          </a>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+          <a href="https://www.linkedin.com/in/mayank-sahasrbudhe-952a94432/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-brand-500 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4 text-blue-500"></i>
+            <span>LinkedIn Profile</span>
+          </a>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+          <a href="mailto:Mayanksbudhe@gmail.com" class="flex items-center gap-2 hover:text-brand-500 transition-colors">
+            <i data-lucide="send" class="w-4 h-4 text-brand-500"></i>
+            <span>Mayanksbudhe@gmail.com</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 01: ABOUT (Dedicated Job: Personal Philosophy & Mindset) -->
+    <section id="about" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">01 / Perspective</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white mb-12 tracking-tight">
+          How I Think About Building
+        </h2>
+
+        <!-- Featured Editorial Quote Box -->
+        <div class="p-8 sm:p-12 rounded-3xl bg-light-surface/90 dark:bg-dark-surface/90 border border-light-border dark:border-dark-border shadow-xl backdrop-blur-sm relative">
+          <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-6">
+            <i data-lucide="quote" class="w-5 h-5"></i>
+          </div>
+
+          <blockquote class="text-lg sm:text-2xl text-slate-800 dark:text-slate-100 font-normal leading-relaxed tracking-tight mb-8">
+            "Hey, I'm Mayank! I'm a Computer Science student who enjoys figuring out how things work and finding ways to build something useful out of an idea. I'm currently learning, experimenting with code, and exploring areas like AI and software development. I like taking on new challenges, learning from mistakes, and trying things I haven't done before. There's still a lot to explore, and that's what makes this journey exciting."
+          </blockquote>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-light-border dark:border-dark-border text-xs font-mono text-light-muted dark:text-dark-muted">
+            <span class="text-slate-900 dark:text-white font-medium">Mayank Sahasrbudhe</span>
+            <span>Undergraduate Student • Pune, India</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 02: EDUCATION (Dedicated Job: Academic Foundation & Environment) -->
+    <section id="education" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border bg-slate-50/50 dark:bg-dark-surface/25">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">02 / Academic Foundation</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white mb-12 tracking-tight">
+          Education
+        </h2>
+
+        <!-- Education Editorial Card -->
+        <div class="p-8 sm:p-10 rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6 mb-6">
+            <div>
+              <span class="text-xs font-mono text-brand-500 uppercase tracking-wider font-semibold block mb-2">
+                Undergraduate Degree
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+                B.Tech in Computer Science &amp; Artificial Intelligence
+              </h3>
+              <p class="text-base text-slate-700 dark:text-slate-300 font-medium mt-1">
+                Newton School of Technology, Pune
+              </p>
+            </div>
+
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20">
+                2026 – 2030
+              </span>
+              <p class="text-xs font-mono text-light-muted dark:text-dark-muted mt-2">First Year Undergraduate</p>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Immersed in an engineering environment focused on computer science fundamentals, algorithmic problem solving, structured software design, and modern artificial intelligence principles.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 03: DEVELOPER JOURNEY (Moved directly after Education as requested) -->
+    <!-- (Dedicated Job: Chronological Evolution of Growth & Momentum) -->
+    <section id="journey" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">03 / Progression</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <div class="mb-14">
+          <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+            Developer Journey
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 max-w-xl">
+            A chronological timeline of milestones, engineering experiments, and evolving technical vectors.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline with Subtle Rhythm -->
+        <div class="relative pl-6 sm:pl-10 border-l border-brand-500/30 dark:border-brand-500/40 space-y-12">
+          
+          <!-- Milestone 1 -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-500 border-4 border-light-bg dark:border-dark-bg group-hover:scale-125 transition-transform duration-200"></div>
+            <div>
+              <span class="text-xs font-mono text-brand-500 font-semibold block mb-1">2026 • Inception</span>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+                B.Tech Journey Commences at Newton School of Technology
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Joined the CS &amp; AI program (Batch of 2026–2030) in Pune, setting the foundation for software engineering and collaborative development.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-500 border-4 border-light-bg dark:border-dark-bg group-hover:scale-125 transition-transform duration-200"></div>
+            <div>
+              <span class="text-xs font-mono text-brand-500 font-semibold block mb-1">2026 • First Code</span>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+                Building Programming Fundamentals
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Mastered core control structures, function design, automation scripts, and problem decomposition through practical Python programming.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-4 border-light-bg dark:border-dark-bg group-hover:scale-125 transition-transform duration-200"></div>
+            <div>
+              <span class="text-xs font-mono text-indigo-400 font-semibold block mb-1">2026 • Open Source Milestone</span>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+                Hacktoberfest 2026 &amp; Khoj AI Collaboration
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Collaborated with a student engineering team to design and build Khoj AI, contributing to backend services and learning real-world Git merge workflows.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 border-4 border-light-bg dark:border-dark-bg group-hover:scale-125 transition-transform duration-200"></div>
+            <div>
+              <span class="text-xs font-mono text-amber-500 font-semibold block mb-1">Current Focus</span>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+                Expanding into C++ &amp; Algorithmic Optimization
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Delving into low-level memory mechanics, time complexity tradeoffs, and object-oriented architectures to build high-performance software intuition.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 5 -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-4 border-light-bg dark:border-dark-bg group-hover:scale-125 transition-transform duration-200"></div>
+            <div>
+              <span class="text-xs font-mono text-emerald-400 font-semibold block mb-1">Ongoing Horizon</span>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+                Exploring Artificial Intelligence &amp; Practical Systems
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Participating in robotics club workshops, researching machine learning foundations, and creating tools with genuine utility.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 04: TECHNICAL SKILLS (Dedicated Job: Definitive, Honest Engineering Toolbox) -->
+    <section id="skills" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border bg-slate-50/50 dark:bg-dark-surface/25">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">04 / Toolbox</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <div class="mb-14">
+          <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+            Technical Focus
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 max-w-xl">
+            A transparent inventory of tools and paradigms I actively practice. No fake percentage bars or buzzwords.
+          </p>
+        </div>
+
+        <!-- 3 Clean Architectural Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Column 1: Core Languages -->
+          <div class="p-7 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500/30 transition-all">
+            <span class="text-xs font-mono text-brand-500 uppercase tracking-wider font-semibold block mb-4">
+              Languages
+            </span>
+            <div class="space-y-4">
+              <div>
+                <div class="text-base font-semibold text-slate-900 dark:text-white">Python</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Primary language for scripting, backend logic &amp; problem solving.</p>
+              </div>
+              <div class="pt-3 border-t border-light-border dark:border-dark-border">
+                <div class="text-base font-semibold text-slate-900 dark:text-white">C++</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Currently learning for memory management, pointers &amp; runtime efficiency.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Systems & CS Concepts -->
+          <div class="p-7 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500/30 transition-all">
+            <span class="text-xs font-mono text-brand-500 uppercase tracking-wider font-semibold block mb-4">
+              Computer Science
+            </span>
+            <div class="space-y-4">
+              <div>
+                <div class="text-base font-semibold text-slate-900 dark:text-white">Data Structures &amp; Algorithms</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Arrays, searching, sorting, and algorithmic complexity.</p>
+              </div>
+              <div class="pt-3 border-t border-light-border dark:border-dark-border">
+                <div class="text-base font-semibold text-slate-900 dark:text-white">OOP &amp; Modularity</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Encapsulation, clean abstraction, and structured software architecture.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Daily Developer Workflow -->
+          <div class="p-7 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500/30 transition-all">
+            <span class="text-xs font-mono text-brand-500 uppercase tracking-wider font-semibold block mb-4">
+              Developer Environment
+            </span>
+            <div class="space-y-4">
+              <div>
+                <div class="text-base font-semibold text-slate-900 dark:text-white">Git &amp; GitHub</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Branching, versioning, pull requests, and collaborative code reviews.</p>
+              </div>
+              <div class="pt-3 border-t border-light-border dark:border-dark-border">
+                <div class="text-base font-semibold text-slate-900 dark:text-white">VS Code &amp; Linux CLI</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Configured development environment, debugging, and terminal workflows.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Honest Footnote -->
+        <p class="text-xs font-mono text-light-muted dark:text-dark-muted text-center mt-8">
+          Integrity Note: Focusing deeply on core CS &amp; backend fundamentals in first year. Web technologies will be explored in future semesters.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SECTION 05: FEATURED PROJECT — KHOJ AI (Dedicated Job: Deep Engineering Spotlight) -->
+    <section id="projects" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">05 / Featured Project</span>
+          <div class="h-px bg-light-border dark:border-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <div class="mb-14">
+          <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+            Khoj AI · खोज
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 max-w-xl">
+            Built in 2026 during Hacktoberfest. A collaborative platform designed to match beginners with genuine first open-source issues.
+          </p>
+        </div>
+
+        <!-- Spotlight Project Card -->
+        <div class="rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20">
+                  Built in 2026
+                </span>
+                <span class="flex items-center gap-1.5 text-xs font-mono text-emerald-500">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Live on Vercel
+                </span>
+              </div>
+              <h3 class="text-2xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
+                Open Source Issue Discovery
+              </h3>
+            </div>
+
+            <!-- Live Link Action -->
+            <a href="https://khoj-df53.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/25 transition-all self-start">
+              <span>Launch Live Site</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Problem & Architectural Solution -->
+          <div class="space-y-6 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed pt-6 border-t border-light-border dark:border-dark-border">
+            <p>
+              Navigating GitHub's millions of repositories is daunting for early contributors. Most "good first issues" are either outdated, already claimed, or demand unstated prerequisites.
+            </p>
+            <p class="text-slate-600 dark:text-slate-400">
+              <strong class="text-slate-900 dark:text-white font-semibold">Khoj AI</strong> eliminates this barrier by filtering open issues based on verified contributor criteria: current language proficiency, available time commitment, and genuine beginner suitability.
+            </p>
+          </div>
+
+          <!-- Contribution & Tech Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 mt-8 border-t border-light-border dark:border-dark-border">
+            <div>
+              <span class="text-xs font-mono text-brand-500 uppercase tracking-wider block mb-1">My Role</span>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Backend Engineering &amp; Data Logic</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Collaborated with team members on server-side retrieval and issue filtering logic.</p>
+            </div>
+            <div>
+              <span class="text-xs font-mono text-brand-500 uppercase tracking-wider block mb-1">Architecture</span>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Full-Stack Team Architecture</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">HTML, CSS, JavaScript client with Python backend services deployed on Vercel.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 06: OPEN SOURCE & COMMUNITY (Dedicated Job: Collaboration Philosophy) -->
+    <section id="opensource" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border bg-slate-50/50 dark:bg-dark-surface/25">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">06 / Community</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white mb-8 tracking-tight">
+          Open Source Culture
+        </h2>
+
+        <div class="p-8 sm:p-10 rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-6">
+          <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+            Software engineering is fundamentally social. Participating in Hacktoberfest 2026 cemented my belief in transparent development, welcoming newcomer documentation, and giving back to the software ecosystem.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-light-border dark:border-dark-border text-xs">
+            <div>
+              <span class="font-mono text-brand-500 font-semibold block mb-1">01 / Peer Review</span>
+              <p class="text-slate-500 dark:text-slate-400">Embracing code critique as the highest-bandwidth vector for engineering growth.</p>
+            </div>
+            <div>
+              <span class="font-mono text-brand-500 font-semibold block mb-1">02 / Clean Git History</span>
+              <p class="text-slate-500 dark:text-slate-400">Atomic commits, informative PR descriptions, and considerate branching conventions.</p>
+            </div>
+            <div>
+              <span class="font-mono text-brand-500 font-semibold block mb-1">03 / Community Utility</span>
+              <p class="text-slate-500 dark:text-slate-400">Building software that solves tangible frictions for other students and developers.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 07: LIFE BEYOND CODE (Dedicated Job: Well-rounded Character & Athletics) -->
+    <section id="interests" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">07 / Breadth</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white mb-10 tracking-tight">
+          Robotics &amp; Balance
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="p-8 rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-4">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-display font-bold text-slate-900 dark:text-white mb-2">Robotics Club</h3>
+            <p class="text-xs font-mono text-light-muted dark:text-dark-muted mb-4">Newton School of Technology, Pune</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Active member exploring the physical boundary of code—sensors, microcontrollers, embedded logic, and hands-on hardware prototyping.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-display font-bold text-slate-900 dark:text-white mb-2">Sports &amp; Event Execution</h3>
+            <p class="text-xs font-mono text-light-muted dark:text-dark-muted mb-4">Discipline &amp; Teamwork</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              Cultivating leadership, tactical thinking, and composure through competitive athletics and campus management.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-dark-elevated">Event Management</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-dark-elevated">Cricket</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-dark-elevated">Volleyball</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 08: GITHUB ACTIVITY (Dedicated Job: Real Public Code) -->
+    <section id="github" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border bg-slate-50/50 dark:bg-dark-surface/25">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">08 / Public Repositories</span>
+          <div class="h-px bg-light-border dark:border-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+              Live GitHub Code
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+              Fetched in real-time from <a href="https://github.com/Mayankyy-19" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline font-mono">@Mayankyy-19</a>.
+            </p>
+          </div>
+
+          <a href="https://github.com/Mayankyy-19" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500 transition-colors">
+            <i data-lucide="github" class="w-4 h-4 text-brand-500"></i>
+            <span>All Repositories &rarr;</span>
+          </a>
+        </div>
+
+        <!-- Repositories Grid Container -->
+        <div id="github-repos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Fallback Skeletons -->
+          <div class="p-5 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse space-y-3">
+            <div class="h-4 bg-slate-200 dark:bg-dark-elevated rounded w-3/4"></div>
+            <div class="h-3 bg-slate-200 dark:bg-dark-elevated rounded w-5/6"></div>
+          </div>
+          <div class="p-5 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse space-y-3">
+            <div class="h-4 bg-slate-200 dark:bg-dark-elevated rounded w-3/4"></div>
+            <div class="h-3 bg-slate-200 dark:bg-dark-elevated rounded w-5/6"></div>
+          </div>
+          <div class="p-5 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse space-y-3">
+            <div class="h-4 bg-slate-200 dark:bg-dark-elevated rounded w-3/4"></div>
+            <div class="h-3 bg-slate-200 dark:bg-dark-elevated rounded w-5/6"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 09: CONTACT (Dedicated Job: Reaching Out & Conversations) -->
+    <section id="contact" class="py-28 sm:py-36 px-6 sm:px-8 border-t border-light-border dark:border-dark-border">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs text-brand-500 uppercase tracking-widest font-semibold">09 / Conversations</span>
+          <div class="h-px bg-light-border dark:bg-dark-border flex-1 max-w-xs"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+                Let's Connect
+              </h2>
+              <p class="text-base text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+                Have an idea, project, or opportunity you'd like to discuss? I'm always excited to connect with other builders, discuss code, or explore software collaborations.
+              </p>
+            </div>
+
+            <!-- Direct Contact Card -->
+            <div class="p-5 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono text-light-muted dark:text-dark-muted block">Direct Email</span>
+                <a href="mailto:Mayanksbudhe@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-500 transition-colors">
+                  Mayanksbudhe@gmail.com
+                </a>
+              </div>
+              <button onclick="copyToClipboard('Mayanksbudhe@gmail.com', 'Email copied!')" title="Copy Email" class="p-2.5 rounded-xl bg-slate-100 dark:bg-dark-elevated text-slate-600 dark:text-slate-300 hover:text-brand-500 transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-500"></i> Pune, India
+              </span>
+              <span>•</span>
+              <a href="https://www.linkedin.com/in/mayank-sahasrbudhe-952a94432/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 underline">
+                LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Functional Email Dispatcher -->
+          <div class="lg:col-span-6 p-7 sm:p-8 rounded-3xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-xl">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4 text-brand-500"></i>
+              <span>Compose Quick Message</span>
+            </h3>
+
+            <form id="quick-email-form" class="space-y-4" onsubmit="handleMailtoSubmit(event)">
+              <div>
+                <input type="text" id="sender-name" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-elevated border border-light-border dark:border-dark-border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand-500" />
+              </div>
+
+              <div>
+                <input type="text" id="sender-subject" required placeholder="Subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-elevated border border-light-border dark:border-dark-border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand-500" />
+              </div>
+
+              <div>
+                <textarea id="sender-message" rows="3" required placeholder="Hello Mayank, let's connect regarding..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-elevated border border-light-border dark:border-dark-border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand-500 resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2">
+                <span>Launch Mail App</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-light-border dark:border-dark-border py-12 px-6 sm:px-8 bg-light-surface dark:bg-dark-surface/90 text-xs font-mono text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+        <span>Mayank Sahasrbudhe • Newton School of Technology (2026–2030)</span>
+      </div>
+      <div>
+        <a href="#home" class="hover:text-brand-500 transition-colors flex items-center gap-1">
+          <span>Back to Top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 1: DEVELOPER TERMINAL (CLI)                        -->
+  <!-- ======================================================== -->
+  <div id="terminal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden">
+    <div class="w-full max-w-2xl bg-dark-bg border border-dark-border rounded-2xl shadow-2xl overflow-hidden font-mono flex flex-col max-h-[85vh]">
+      
+      <!-- Terminal Header -->
+      <div class="px-4 py-3 bg-dark-surface border-b border-dark-border flex items-center justify-between select-none">
+        <div class="flex items-center gap-2">
+          <button onclick="closeTerminal()" class="w-3 h-3 rounded-full bg-rose-500 hover:opacity-80 transition-opacity" title="Close"></button>
+          <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+          <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+          <span class="ml-2 text-xs text-dark-muted">mayank@terminal: ~</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-dark-muted">
+          <span>ESC to exit</span>
+          <button onclick="closeTerminal()" class="text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Terminal Screen -->
+      <div id="terminal-screen" class="p-4 overflow-y-auto terminal-scroll text-xs space-y-2 flex-1 text-slate-300 min-h-[280px]">
+        <div class="text-brand-400 font-semibold">Mayank Sahasrbudhe Portfolio CLI v2.0</div>
+        <div class="text-slate-400">Type <span class="text-amber-400 font-bold">help</span> to list commands or click any pill:</div>
+        
+        <div class="flex flex-wrap gap-1.5 pt-1 pb-2">
+          <button onclick="runTerminalCommand('about')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">about</button>
+          <button onclick="runTerminalCommand('education')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">education</button>
+          <button onclick="runTerminalCommand('journey')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">journey</button>
+          <button onclick="runTerminalCommand('skills')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">skills</button>
+          <button onclick="runTerminalCommand('projects')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">projects</button>
+          <button onclick="runTerminalCommand('contact')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">contact</button>
+          <button onclick="runTerminalCommand('theme')" class="px-2 py-0.5 rounded bg-dark-elevated text-brand-400 hover:bg-brand-500/20 border border-dark-border text-[11px]">theme</button>
+          <button onclick="runTerminalCommand('clear')" class="px-2 py-0.5 rounded bg-dark-elevated text-slate-400 hover:bg-slate-800 border border-dark-border text-[11px]">clear</button>
+        </div>
+        
+        <div id="terminal-history"></div>
+      </div>
+
+      <!-- Terminal Input Line -->
+      <form id="terminal-form" onsubmit="handleTerminalSubmit(event)" class="px-4 py-3 bg-dark-surface border-t border-dark-border flex items-center gap-2">
+        <span class="text-brand-400 font-bold text-xs select-none">mayank@cli:~$</span>
+        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command..." class="flex-1 bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none font-mono" />
+        <button type="submit" class="px-2.5 py-1 rounded bg-brand-600 hover:bg-brand-500 text-white text-[11px]">Run</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 2: AI PORTFOLIO ASSISTANT                          -->
+  <!-- ======================================================== -->
+  <div id="ai-chat-modal" class="fixed bottom-6 right-6 z-50 w-full max-w-sm sm:max-w-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-2xl shadow-2xl overflow-hidden flex flex-col hidden transition-all duration-300">
+    
+    <!-- AI Header -->
+    <div class="px-4 py-3 bg-gradient-to-r from-brand-600 to-indigo-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold text-xs text-white">Mayank's AI Assistant</h4>
+          <span class="text-[10px] text-white/80 font-mono">Portfolio Knowledge Base</span>
+        </div>
+      </div>
+      <button onclick="closeAIChat()" class="text-white/80 hover:text-white p-1">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- AI Messages Log -->
+    <div id="ai-messages" class="p-4 space-y-3 overflow-y-auto max-h-[350px] text-xs font-sans">
+      <div class="flex items-start gap-2.5">
+        <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0 text-[10px] font-bold">
+          AI
+        </div>
+        <div class="bg-slate-100 dark:bg-dark-elevated p-3 rounded-2xl rounded-tl-none border border-light-border dark:border-dark-border text-slate-800 dark:text-slate-200 leading-relaxed">
+          Hello! I can answer questions regarding Mayank's background, education at Newton School of Technology (2026–2030), Khoj AI (2026), skills, or contact info.
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="px-3 py-2 bg-slate-50 dark:bg-dark-elevated border-t border-light-border dark:border-dark-border flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[11px] font-mono">
+      <button onclick="askAIPrompt('What was Mayank\'s role in Khoj AI?')" class="px-2 py-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500 text-slate-600 dark:text-slate-300">Khoj AI?</button>
+      <button onclick="askAIPrompt('Tell me about his education and graduation year.')" class="px-2 py-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500 text-slate-600 dark:text-slate-300">2026–2030 NST?</button>
+      <button onclick="askAIPrompt('What programming languages does Mayank use?')" class="px-2 py-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500 text-slate-600 dark:text-slate-300">Languages?</button>
+    </div>
+
+    <!-- AI Input -->
+    <form id="ai-chat-form" onsubmit="handleAIChatSubmit(event)" class="p-3 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex items-center gap-2">
+      <input type="text" id="ai-input" placeholder="Ask about Mayank..." autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-dark-elevated border border-light-border dark:border-dark-border text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand-500" />
+      <button type="submit" class="p-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white transition-colors">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      </button>
+    </form>
+
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-6 left-6 z-30 p-2.5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-slate-700 dark:text-slate-300 shadow-xl hover:border-brand-500/50 hover:text-brand-500 transition-all opacity-0 pointer-events-none" title="Back to top">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT: LENIS SMOOTH SCROLL, RUNNING BACKGROUND, ETC -->
+  <!-- ======================================================== -->
+  <script>
+    let lenis;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      initLenis();
+      initTheme();
+      initAmbientCanvas();
+      fetchGitHubRepos();
+      initKeybindings();
+    });
+
+    // ----------------------------------------------------
+    // 1. LENIS BUTTERY SMOOTH SCROLL ("As we scroll the website scrolls")
+    // ----------------------------------------------------
+    function initLenis() {
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: 'vertical',
+          gestureDirection: 'vertical',
+          smooth: true,
+          smoothTouch: false,
+          touchMultiplier: 2,
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Update scroll progress & back-to-top with Lenis
+        lenis.on('scroll', ({ scroll, limit }) => {
+          const progress = limit > 0 ? (scroll / limit) * 100 : 0;
+          const scrollProgressBar = document.getElementById('scroll-progress');
+          if (scrollProgressBar) {
+            scrollProgressBar.style.width = progress + '%';
+          }
+
+          const backToTopBtn = document.getElementById('back-to-top');
+          if (backToTopBtn) {
+            if (scroll > 400) {
+              backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+              backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+          }
+
+          updateScrollSpy(scroll);
+        });
+
+        // Intercept anchor clicks for smooth lenis scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              lenis.scrollTo(targetEl, { offset: -70 });
+            }
+          });
+        });
+      }
+    }
+
+    function scrollToTop() {
+      if (lenis) {
+        lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ----------------------------------------------------
+    // 2. RUNNING AMBIENT CANVAS (Continuously Running 60FPS)
+    // ----------------------------------------------------
+    let canvasAnimationId;
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('ambient-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Create running floating nodes
+      const count = Math.min(45, Math.floor(width / 30));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          r: Math.random() * 2 + 1,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      let time = 0;
+      function animate() {
+        time += 0.015;
+        ctx.clearRect(0, 0, width, height);
+
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.fillStyle = isDark ? 'rgba(167, 139, 250, 0.45)' : 'rgba(124, 58, 237, 0.3)';
+        ctx.strokeStyle = isDark ? 'rgba(167, 139, 250, 0.08)' : 'rgba(124, 58, 237, 0.06)';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          // Continuous wave + velocity motion
+          p.x += p.vx + Math.sin(time + p.phase) * 0.3;
+          p.y += p.vy + Math.cos(time + p.phase) * 0.3;
+
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        canvasAnimationId = requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // ----------------------------------------------------
+    // 3. THEME TOGGLE (Dark / Light with Memory)
+    // ----------------------------------------------------
+    function initTheme() {
+      const stored = localStorage.getItem('mayank-theme');
+      if (stored === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mayank-theme', isDark ? 'dark' : 'light');
+      lucide.createIcons();
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+
+    // ----------------------------------------------------
+    // 4. SCROLL SPY
+    // ----------------------------------------------------
+    function updateScrollSpy(scrollPos) {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      let current = '';
+
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        const height = sec.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-brand-600', 'dark:text-brand-400', 'bg-slate-100', 'dark:bg-dark-surface');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('text-brand-600', 'dark:text-brand-400', 'bg-slate-100', 'dark:bg-dark-surface');
+        }
+      });
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // ----------------------------------------------------
+    // 5. TOAST & CLIPBOARD
+    // ----------------------------------------------------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    function copyToClipboard(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg || 'Copied to clipboard');
+      }).catch(() => {
+        showToast('Copy failed');
+      });
+    }
+
+    function handleMailtoSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      const subject = document.getElementById('sender-subject').value;
+      const message = document.getElementById('sender-message').value;
+
+      const formattedSubject = encodeURIComponent(`[Portfolio] ${subject} - from ${name}`);
+      const formattedBody = encodeURIComponent(`Hi Mayank,\n\n${message}\n\nBest regards,\n${name}`);
+
+      window.location.href = `mailto:Mayanksbudhe@gmail.com?subject=${formattedSubject}&body=${formattedBody}`;
+      showToast('Opening default mail client...');
+    }
+
+    // ----------------------------------------------------
+    // 6. GITHUB REPOSITORIES FETCH
+    // ----------------------------------------------------
+    async function fetchGitHubRepos() {
+      const container = document.getElementById('github-repos-container');
+      if (!container) return;
+
+      const fallback = [
+        {
+          name: "Perplexity_",
+          html_url: "https://github.com/Mayankyy-19/Perplexity_",
+          description: "Search and knowledge exploration prototype.",
+          language: "Python"
+        },
+        {
+          name: "C-Plus-Plus",
+          html_url: "https://github.com/Mayankyy-19/C-Plus-Plus",
+          description: "Collection of various algorithms in mathematics and computer science in C++.",
+          language: "C++"
+        },
+        {
+          name: "OS-session",
+          html_url: "https://github.com/Mayankyy-19/OS-session",
+          description: "Operating systems lab exercises and systems experiments.",
+          language: "C++"
+        },
+        {
+          name: "GOOGLE_1998",
+          html_url: "https://github.com/Mayankyy-19/GOOGLE_1998",
+          description: "Exploration of early search engine aesthetics and architecture.",
+          language: "Python"
+        },
+        {
+          name: "nst-practice-",
+          html_url: "https://github.com/Mayankyy-19/nst-practice-",
+          description: "Coursework and programming lab assignments at Newton School of Technology.",
+          language: "Python"
+        },
+        {
+          name: "My-portfolio",
+          html_url: "https://github.com/Mayankyy-19/My-portfolio",
+          description: "Personal developer portfolio and project showcase.",
+          language: "HTML"
+        }
+      ];
+
+      try {
+        const res = await fetch("https://api.github.com/users/Mayankyy-19/repos?sort=updated&per_page=6");
+        if (!res.ok) throw new Error("Rate limited or offline");
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          renderRepos(data.slice(0, 6));
+        } else {
+          renderRepos(fallback);
+        }
+      } catch (e) {
+        renderRepos(fallback);
+      }
+    }
+
+    function renderRepos(repos) {
+      const container = document.getElementById('github-repos-container');
+      if (!container) return;
+      container.innerHTML = repos.map(r => `
+        <div class="p-6 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-brand-500/40 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="font-display font-semibold text-sm text-slate-900 dark:text-white hover:text-brand-500 flex items-center gap-1.5 truncate">
+                <i data-lucide="folder-git-2" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                <span class="truncate">${r.name}</span>
+              </a>
+              <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="text-light-muted dark:text-dark-muted hover:text-brand-500">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+              ${r.description || "Public repository for coursework and development."}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-light-border dark:border-dark-border text-[11px] font-mono text-light-muted dark:text-dark-muted flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full ${r.language === 'Python' ? 'bg-blue-500' : (r.language === 'C++' ? 'bg-pink-500' : 'bg-brand-500')}"></span>
+            <span>${r.language || "Code"}</span>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // 7. DEVELOPER TERMINAL (CLI)
+    // ----------------------------------------------------
+    const terminalModal = document.getElementById('terminal-modal');
+    const terminalTriggerBtn = document.getElementById('terminal-trigger-btn');
+    const terminalInput = document.getElementById('terminal-input');
+    const terminalHistory = document.getElementById('terminal-history');
+    const terminalScreen = document.getElementById('terminal-screen');
+
+    function openTerminal() {
+      if (terminalModal) {
+        terminalModal.classList.remove('hidden');
+        setTimeout(() => terminalInput && terminalInput.focus(), 100);
+      }
+    }
+
+    function closeTerminal() {
+      if (terminalModal) terminalModal.classList.add('hidden');
+    }
+
+    if (terminalTriggerBtn) terminalTriggerBtn.addEventListener('click', openTerminal);
+
+    function runTerminalCommand(cmd) {
+      if (terminalInput) {
+        terminalInput.value = cmd;
+        handleTerminalSubmit(new Event('submit'));
+      }
+    }
+
+    function handleTerminalSubmit(e) {
+      e.preventDefault();
+      if (!terminalInput) return;
+      const rawCmd = terminalInput.value.trim();
+      if (!rawCmd) return;
+
+      const args = rawCmd.split(' ');
+      const command = args[0].toLowerCase();
+
+      const cmdDiv = document.createElement('div');
+      cmdDiv.className = "mb-1 text-slate-400";
+      cmdDiv.innerHTML = `<span class="text-brand-400 font-bold">mayank@cli:~$</span> <span class="text-white">${escapeHtml(rawCmd)}</span>`;
+
+      const resDiv = document.createElement('div');
+      resDiv.className = "text-slate-300 mb-3 pl-2 border-l border-brand-500/30";
+
+      switch (command) {
+        case 'help':
+          resDiv.innerHTML = `
+            <div class="text-amber-400 font-semibold mb-1">Commands:</div>
+            <div>• <strong class="text-brand-400">about</strong>: Identity & mindset</div>
+            <div>• <strong class="text-brand-400">education</strong>: Newton School of Technology (2026–2030)</div>
+            <div>• <strong class="text-brand-400">journey</strong>: Chronological progression</div>
+            <div>• <strong class="text-brand-400">skills</strong>: Languages & CS fundamentals</div>
+            <div>• <strong class="text-brand-400">projects</strong>: Khoj AI (Built 2026)</div>
+            <div>• <strong class="text-brand-400">contact</strong>: Communication links</div>
+            <div>• <strong class="text-brand-400">theme</strong>: Toggle Dark/Light</div>
+            <div>• <strong class="text-brand-400">clear</strong>: Clear screen</div>
+          `;
+          break;
+        case 'about':
+          resDiv.innerHTML = `
+            <div class="text-white font-medium">Mayank Sahasrbudhe — Software Engineer</div>
+            <div class="text-slate-400 mt-1">"Hey, I'm Mayank! I'm a Computer Science student who enjoys figuring out how things work and finding ways to build something useful out of an idea."</div>
+          `;
+          break;
+        case 'education':
+          resDiv.innerHTML = `
+            <div class="text-white font-medium">B.Tech in Computer Science and Artificial Intelligence</div>
+            <div class="text-slate-400">• Newton School of Technology, Pune (2026–2030)</div>
+          `;
+          break;
+        case 'journey':
+          resDiv.innerHTML = `
+            <div class="text-slate-300">Milestones: NST Enrollment (2026) &rarr; Python Core &rarr; Khoj AI &amp; Hacktoberfest 2026 &rarr; C++ Learning.</div>
+          `;
+          break;
+        case 'skills':
+          resDiv.innerHTML = `
+            <div>• Languages: Python, C++ (Learning)</div>
+            <div>• CS: Data Structures &amp; Algorithms, OOP</div>
+            <div>• Tools: Git, GitHub, VS Code</div>
+          `;
+          break;
+        case 'projects':
+          resDiv.innerHTML = `
+            <div class="text-brand-400 font-bold">Khoj AI · खोज (2026)</div>
+            <div class="text-slate-300">Open source issue finder for beginners built during Hacktoberfest 2026. Backend engineering contribution.</div>
+            <div>Live: <a href="https://khoj-df53.vercel.app/" target="_blank" class="text-indigo-400 underline">khoj-df53.vercel.app</a></div>
+          `;
+          break;
+        case 'contact':
+          resDiv.innerHTML = `
+            <div>• Email: <span class="text-brand-300">Mayanksbudhe@gmail.com</span></div>
+            <div>• GitHub: <a href="https://github.com/Mayankyy-19" target="_blank" class="text-brand-300 underline">Mayankyy-19</a></div>
+            <div>• LinkedIn: <a href="https://www.linkedin.com/in/mayank-sahasrbudhe-952a94432/" target="_blank" class="text-brand-300 underline">mayank-sahasrbudhe</a></div>
+          `;
+          break;
+        case 'theme':
+          toggleTheme();
+          resDiv.innerHTML = `Theme toggled.`;
+          break;
+        case 'clear':
+          if (terminalHistory) terminalHistory.innerHTML = '';
+          terminalInput.value = '';
+          return;
+        case 'exit':
+          closeTerminal();
+          terminalInput.value = '';
+          return;
+        default:
+          resDiv.innerHTML = `<span class="text-rose-400">Command not found: '${escapeHtml(command)}'.</span> Type <span class="text-amber-400">help</span>.`;
+          break;
+      }
+
+      terminalHistory.appendChild(cmdDiv);
+      terminalHistory.appendChild(resDiv);
+      terminalInput.value = '';
+      terminalScreen.scrollTop = terminalScreen.scrollHeight;
+    }
+
+    // ----------------------------------------------------
+    // 8. AI ASSISTANT (Updated Knowledge: 2026 & 2026–2030)
+    // ----------------------------------------------------
+    const aiChatModal = document.getElementById('ai-chat-modal');
+    const aiTriggerBtn = document.getElementById('ai-trigger-btn');
+    const aiInput = document.getElementById('ai-input');
+    const aiMessages = document.getElementById('ai-messages');
+
+    function openAIChat() {
+      if (aiChatModal) {
+        aiChatModal.classList.remove('hidden');
+        setTimeout(() => aiInput && aiInput.focus(), 100);
+      }
+    }
+
+    function closeAIChat() {
+      if (aiChatModal) aiChatModal.classList.add('hidden');
+    }
+
+    if (aiTriggerBtn) aiTriggerBtn.addEventListener('click', openAIChat);
+
+    function askAIPrompt(prompt) {
+      if (aiInput) {
+        aiInput.value = prompt;
+        handleAIChatSubmit(new Event('submit'));
+      }
+    }
+
+    function handleAIChatSubmit(e) {
+      e.preventDefault();
+      if (!aiInput) return;
+      const question = aiInput.value.trim();
+      if (!question) return;
+
+      appendAIMessage('user', question);
+      aiInput.value = '';
+
+      setTimeout(() => {
+        const answer = answerPortfolioQuery(question);
+        appendAIMessage('ai', answer);
+      }, 350);
+    }
+
+    function appendAIMessage(sender, text) {
+      if (!aiMessages) return;
+      const row = document.createElement('div');
+      row.className = sender === 'user' ? 'flex items-start justify-end gap-2.5' : 'flex items-start gap-2.5';
+
+      if (sender === 'user') {
+        row.innerHTML = `
+          <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-tr-none text-slate-100 max-w-[85%] leading-relaxed">
+            ${escapeHtml(text)}
+          </div>
+        `;
+      } else {
+        row.innerHTML = `
+          <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0 text-[10px] font-bold">
+            AI
+          </div>
+          <div class="bg-slate-100 dark:bg-dark-elevated p-3 rounded-2xl rounded-tl-none border border-light-border dark:border-dark-border text-slate-800 dark:text-slate-200 max-w-[85%] leading-relaxed">
+            ${text}
+          </div>
+        `;
+      }
+
+      aiMessages.appendChild(row);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function answerPortfolioQuery(query) {
+      const q = query.toLowerCase();
+
+      if (q.includes('khoj') || q.includes('project') || q.includes('hacktoberfest')) {
+        return `Mayank's featured project is <strong>Khoj AI</strong> (खोज), built in <strong>2026</strong> during Hacktoberfest. It matches beginners with suitable open-source repositories and good first issues. Mayank contributed to the <strong>backend development</strong>. You can try it live at <a href="https://khoj-df53.vercel.app/" target="_blank" class="text-brand-500 underline">khoj-df53.vercel.app</a>.`;
+      }
+
+      if (q.includes('education') || q.includes('nst') || q.includes('college') || q.includes('2026') || q.includes('2030')) {
+        return `Mayank is an undergraduate in the <strong>2026–2030 batch</strong> pursuing a <strong>B.Tech in Computer Science and Artificial Intelligence</strong> at <strong>Newton School of Technology, Pune</strong>.`;
+      }
+
+      if (q.includes('skill') || q.includes('language') || q.includes('python') || q.includes('c++')) {
+        return `Mayank works primarily with <strong>Python</strong> for scripting and backend logic, and is currently learning <strong>C++</strong> for memory and algorithmic performance. He uses Git, GitHub, and VS Code, and is focused on core CS fundamentals without claiming unverified web frameworks.`;
+      }
+
+      if (q.includes('contact') || q.includes('email') || q.includes('reach') || q.includes('linkedin')) {
+        return `You can email Mayank directly at <a href="mailto:Mayanksbudhe@gmail.com" class="text-brand-500 underline font-mono">Mayanksbudhe@gmail.com</a>, visit his GitHub at <a href="https://github.com/Mayankyy-19" target="_blank" class="text-brand-500 underline">github.com/Mayankyy-19</a>, or connect on <a href="https://www.linkedin.com/in/mayank-sahasrbudhe-952a94432/" target="_blank" class="text-brand-500 underline">LinkedIn</a>.`;
+      }
+
+      if (q.includes('robotics') || q.includes('interest') || q.includes('sports')) {
+        return `Beyond programming, Mayank is a member of the <strong>Robotics Club</strong> at Newton School of Technology, Pune. He is also passionate about <strong>Event Management</strong>, <strong>Cricket</strong>, and <strong>Volleyball</strong>.`;
+      }
+
+      return `Mayank Sahasrbudhe is a Software Engineer and CS & AI undergraduate (2026–2030) at Newton School of Technology, Pune. Ask me about his <strong>Khoj AI project (2026)</strong>, <strong>education</strong>, <strong>skills</strong>, or <strong>contact details</strong>!`;
+    }
+
+    function initKeybindings() {
+      window.addEventListener('keydown', (e) => {
+        if (e.key === '`' || e.key === '~') {
+          if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+          e.preventDefault();
+          if (terminalModal.classList.contains('hidden')) {
+            openTerminal();
+          } else {
+            closeTerminal();
+          }
+        }
+        if (e.key === 'Escape') {
+          closeTerminal();
+          closeAIChat();
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+  </script>
+</body>
+</html>
